@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWAYX6 FF - Danger Sensi Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030713;color:white;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#08162e;border-bottom:2px solid #00d9ff;box-shadow:0 0 20px #007bff}
+.logo{font-size:32px;font-weight:1000;letter-spacing:2px}
+.logo span,h1 span,h2 span{color:#00dfff}
+header p{color:#8eb8d9;letter-spacing:4px;font-size:10px}
+.hero{text-align:center;padding:45px 15px;background:radial-gradient(circle,#103a67,transparent 75%)}
+.hero h1{font-size:38px;text-shadow:0 0 20px #008cff}
+.hero p{color:#a8bfd8;line-height:1.6}
+button{cursor:pointer;font-weight:bold}
+.btn{padding:13px 22px;border:0;border-radius:9px;background:linear-gradient(90deg,#126bff,#00dfff);color:#00101b;box-shadow:0 0 18px #008cff66}
+h2{text-align:center;margin:28px 0 8px}
+.sub{text-align:center;color:#9ab4d1;font-size:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.card{background:linear-gradient(145deg,#10294b,#070e1e);border:1px solid #087eae;border-radius:14px;padding:17px 10px;text-align:center;box-shadow:0 0 15px #008cff22}
+.card .phone{font-size:30px}
+.card h3{margin:8px 0}
+.card p{font-size:10px;color:#9bb8d6}
+.price{font-size:24px;color:#00dfff;font-weight:900;margin:12px}
+.card button{width:100%;padding:11px;border:0;border-radius:8px;background:#00cfff;color:#00101b}
+.info{margin:20px 12px;padding:20px;background:#091a32;border:1px solid #12628c;border-radius:13px;text-align:center}
+.info p{color:#a9bfd6;line-height:1.8;font-size:13px}
+footer{text-align:center;padding:25px;color:#7893ad;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:10;overflow:auto;padding:15px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.popup{position:relative;width:100%;max-width:410px;max-height:95vh;overflow:auto;background:#091a32;border:1px solid #00dfff;border-radius:17px;padding:20px;text-align:center;box-shadow:0 0 35px #008cff66}
+.close{position:absolute;right:12px;top:8px;border:0;background:none;color:white;font-size:28px}
+.popup h2{color:#00dfff;margin:8px 20px}
+.amount{font-size:30px;color:#00dfff;font-weight:900;margin:12px}
+.qr{width:230px;height:230px;object-fit:contain;background:white;padding:5px;border-radius:9px;margin:10px auto;display:block}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #24577b;border-radius:8px;background:#040c1c;color:white}
+.note{font-size:11px;color:#a6bfd9;line-height:1.5}
+.copybtn{width:100%;margin-top:8px;padding:12px;border-radius:8px;background:#102c4b;border:1px solid #00a9d8;color:white}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SWAYX6 <span>FF</span></div>
+ <p>DANGER MODE • PREMIUM SENSI HUB</p>
+</header>
+
+<section class="hero">
+ <h1>LOCK • LOAD •<br><span>HEADSHOT</span></h1>
+ <p>CHOOSE YOUR DEVICE AND GET YOUR PREMIUM HEADSHOT SENSITIVITY</p>
+ <button class="btn" onclick="document.getElementById('devices').scrollIntoView({behavior:'smooth'})">SELECT DEVICE</button>
+</section>
+
+<h2 id="devices">SELECT YOUR <span>DEVICE</span></h2>
+<p class="sub">INDIVIDUAL HEADSHOT PACKS • ₹99 ONLY</p>
+<div class="grid" id="grid"></div>
+
+<section class="info">
+ <h2>WHY SWAYX6 FF?</h2>
+ <p>⚡ Device-wise sensitivity packs<br>
+ 🎯 Headshot focused settings<br>
+ 💎 Premium gaming experience<br>
+ 📲 WhatsApp order support</p>
+</section>
+
+<footer>© 2026 SWAYX6 FF | PREMIUM SENSI HUB</footer>
+
+<div class="modal" id="modal">
+ <div class="popup">
+  <button class="close" onclick="closePay()">×</button>
+  <h2>COMPLETE PAYMENT</h2>
+  <p class="note">Selected Device: <b id="deviceName"></b></p>
+  <div class="amount">₹99 ONLY</div>
+  <p class="note">SCAN THIS REAL PHONEPE QR CODE</p>
+
+  <img class="qr" alt="PhonePe Payment QR"
+  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADAAMADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABgcFCAADBAEC/8QATBAAAQMDAwMCAwYEAgQIDwAAAQIDBAUGEQASIQcxQRMiFDJRFUJhcZGhFiNigSRSM4Kx0ggXJTQ4VnTCJig2U2Nkc4OSwcPR0+Hj/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AEQonceT3187/wDq/fWb...REPLACE_QR_DATA_HERE.../9k=">
+
+  <p class="note">पेमेंट करने के बाद UTR नंबर डालें।</p>
+  <input id="buyer" placeholder="Your Name">
+  <input id="utr" placeholder="UTR / Transaction ID">
+  <button class="btn" style="width:100%" onclick="sendOrder()">I HAVE PAID - SEND ORDER</button>
+  <p class="note">पेमेंट की मैन्युअल पुष्टि के बाद ही Sensitivity मिलेगी।</p>
+ </div>
+</div>
+
+<script>
+const devices=[
+"Realme","iPhone","OPPO","Samsung","Vivo","Redmi",
+"Xiaomi","OnePlus","POCO","Motorola","Infinix","Tecno","Nothing Phone"
+];
+
+let selected="";
+const grid=document.getElementById("grid");
+
+devices.forEach(device=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`
+ <div class="phone">📱</div>
+ <h3>${device}</h3>
+ <p>PREMIUM HEADSHOT PACK</p>
+ <div class="price">₹99</div>
+ <button>BUY NOW ↗</button>`;
+ card.querySelector("button").onclick=()=>openPay(device);
+ grid.appendChild(card);
+});
+
+function openPay(device){
+ selected=device;
+ document.getElementById("deviceName").textContent=device;
+ document.getElementById("modal").classList.add("show");
+}
+function closePay(){
+ document.getElementById("modal").classList.remove("show");
+}
+function sendOrder(){
+ const name=document.getElementById("buyer").value.trim();
+ const utr=document.getElementById("utr").value.trim();
+ if(!name||!utr){
+  alert("Enter your name and UTR number");
+  return;
+ }
+ const msg=`SWAYX6 FF ORDER
+Name: ${name}
+Device: ${selected}
+Price: Rs 99
+UTR: ${utr}
+Please verify my payment and share my sensitivity pack.`;
+ window.open("https://wa.me/918962497435?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
